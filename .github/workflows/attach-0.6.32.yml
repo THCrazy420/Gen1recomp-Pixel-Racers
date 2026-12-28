@@ -1,0 +1,26 @@
+name: Attach Pixel Racers 0.6.32
+on:
+  push:
+    branches: ["stage-0.6.32-500918812"]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'THCrazy420/Gen1recomp-Pixel-Racers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify package and attach to existing draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: pixel_racers-0.6.32.zip
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/500918812" |
+            jq -e '.draft and .tag_name == "0.6.32" and .target_commitish == "main" and (.assets | length == 0)'
+          git init --quiet
+          git fetch --quiet --depth=1 --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git show "$GITHUB_SHA:$ASSET" > "$ASSET"
+          echo "236c2582d87f8063d33858060faf7150d9d218d737b944b3fa61bbe6ed788d7e  $ASSET" | sha256sum --check
+          gh release upload 0.6.32 "$ASSET" --repo "$GITHUB_REPOSITORY"
