@@ -18,9 +18,9 @@ jobs:
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/releases/501858305" |
-            jq -e '.draft and .tag_name == "0.6.39" and .target_commitish == "main" and (.assets | length == 1) and .assets[0].name == "pixel_racers-0.6.39.zip" and .assets[0].digest == "sha256:847389cb3b3d711ceadf0b648b20c4cc120f3858f12cd68d15f17d47d1fe1afa"'
+            jq -e '.draft and .tag_name == "0.6.39" and .target_commitish == "main" and (.assets | length == 1) and .assets[0].name == "pixel_racers-0.6.39.zip" and .assets[0].digest == "sha256:2a4c93f36cc77349f28a322b5fa1aebe7a3b22ea000b268353b8fa8b71490ab6"'
           git init --quiet
           git fetch --quiet --depth=1 --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git show "$GITHUB_SHA:$ASSET" > "$ASSET"
-          echo "2a4c93f36cc77349f28a322b5fa1aebe7a3b22ea000b268353b8fa8b71490ab6  $ASSET" | sha256sum --check
+          echo "2dbd4fe20f52964a7c2d6000e79a045ccb5c84d2edb4747ab1fadba274b5ebcf  $ASSET" | sha256sum --check
           gh release upload 0.6.39 "$ASSET" --clobber --repo "$GITHUB_REPOSITORY"
